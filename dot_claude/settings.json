@@ -1,6 +1,5 @@
 {
   "includeGitInstructions": false,
-  "autoMemoryEnabled": false,
   "permissions": {
     "allow": [
       "Skill(ask)",
@@ -111,11 +110,14 @@
       }
     ]
   },
+  "feedbackDrafts": "off",
   "promptSuggestionEnabled": false,
+  "autoMemoryEnabled": false,
   "disableAutoMode": "disable",
+  "autoCompactEnabled": false,
+  "idleCompaction": false,
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "defaultMode": "dontAsk",
-  "feedbackDrafts": "off"
+  "defaultMode": "dontAsk"
 }
