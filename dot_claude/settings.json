@@ -110,14 +110,20 @@
       }
     ]
   },
+  "language": "Japanese",
   "feedbackDrafts": "off",
   "promptSuggestionEnabled": false,
-  "autoMemoryEnabled": false,
+  "autoMemoryEnabled": true,
   "disableAutoMode": "disable",
   "autoCompactEnabled": false,
   "idleCompaction": false,
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "defaultMode": "dontAsk"
+  "defaultMode": "dontAsk",
+  "voiceEnabled": true,
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  }
 }
