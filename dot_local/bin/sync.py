@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 import os
+import sys
 import shutil
 import argparse
 from pathlib import Path
@@ -40,6 +41,7 @@ def sync_dirs(
     def same_content(a: Path, b: Path) -> bool:
         return filecmp.cmp(a, b, shallow=False)
 
+    n_overwrite = 0
     for root, _, files in os.walk(src):
         rel = Path(root).relative_to(src)
         target_dir = dst / rel
@@ -65,6 +67,7 @@ def sync_dirs(
                 else:
                     print(f'[WARN] dst is newer but content differs: {s} -> {d}')
 
+            n_overwrite += overwrite
             if create or overwrite:
                 label = 'CREATE' if create else 'OVERWRITE'
                 print(f'[{label}] -> {d}')
@@ -88,6 +91,7 @@ def sync_dirs(
                     if not dry_run:
                         d.unlink()
         remove_empty_dirs(dst, dry_run=dry_run, keep_names={".git"})
+    return n_overwrite
 
 
 if __name__ == "__main__":
@@ -97,12 +101,14 @@ if __name__ == "__main__":
     p.add_argument("--mirror", action="store_true")
     p.add_argument("--delete", action="store_true")
     p.add_argument("--apply", action="store_true", help="actually sync (default: dry-run)")
+    p.add_argument("--fail-on-overwrite", action="store_true")
     args = p.parse_args()
 
-    sync_dirs(
+    n_overwrite = sync_dirs(
         args.src,
         args.dst,
         mirror_mode=args.mirror,
         delete=args.delete,
         dry_run=not args.apply,
     )
+    sys.exit(1 if args.fail_on_overwrite and n_overwrite else 0)
